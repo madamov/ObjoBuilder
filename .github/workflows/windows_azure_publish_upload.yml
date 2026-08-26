@@ -5,7 +5,7 @@ on:
 
 jobs:
   publish-windows:
-    uses: madamov/ObjoPublisher/.github/workflows/publish_objo_windows.yml@19-objo-studio-can-publish-portable-zip-archive-on-windows-since-version-2684
+    uses: madamov/ObjoPublisher/.github/workflows/publish_objo_windows.yml@v1
 
     with:
       solution-file: MyGreatApp.objosln
@@ -16,7 +16,7 @@ jobs:
       targets: win-x64
       sftp-url: ${{ vars.SFTP_SERVER_URL }}
       fail-on-sftp-error: true
-      windows-format: zip
+      windows-format: folder
 
       # Optional. Leave this out to detect the latest version.
       # objo-version: 26.7.3
