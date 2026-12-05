@@ -55,7 +55,7 @@ The workflow uses the repository variable `SFTP_SERVER_URL` as the base URL and 
 
 ## Example workflow
 
-This repository also contains a sample workflow named **`check_syntax.yml`**. It demonstrates how to restore a cached Objo Studio installation, activate an Objo Studio license, and run the `objo check` command to verify the syntax of an Objo solution.
+This repository also contains the [**Check Syntax**](https://github.com/madamov/ObjoBuilder/actions/workflows/check_syntax.yml) sample workflow. It demonstrates how to restore a cached Objo Studio installation, activate an Objo Studio license, and run the `objo check` command to verify the syntax of an Objo solution.
 
 The workflow is intended as a reference implementation for projects that need to perform automated syntax validation without publishing an application. You can use it as a starting point for creating your own build, test, or validation workflows.
 
@@ -63,7 +63,7 @@ The workflow is intended as a reference implementation for projects that need to
 
 ## Caching the latest Objo Studio
 
-The **`cache_objo_studio.yml`** workflow is a utility workflow that downloads and caches the latest released version of Objo Studio for all supported GitHub Actions runner platforms:
+The [**Cache Objo Studio**](https://github.com/madamov/ObjoBuilder/actions/workflows/cache_objo_studio.yml) workflow downloads and caches the latest released version of Objo Studio for all supported GitHub Actions runner platforms:
 
 - macOS
 - Linux
