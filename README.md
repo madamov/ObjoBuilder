@@ -22,18 +22,18 @@ Both approaches are intentionally kept in this repository as examples.
 
 | Workflow | Description |
 |----------|-------------|
-| **ObjoPublisher for macOS** | Publishes macOS applications (Apple Silicon and/or Intel), optionally signs and notarizes them, and uploads DMG artifacts. |
-| **ObjoPublisher for Linux** | Publishes Linux applications for one or more targets and uploads generated archives. |
-| **ObjoPublisher for Windows** | Publishes Windows applications and signs generated MSIX packages using the official Azure Trusted Signing GitHub Action. |
-| **ObjoPublisher for Windows (Objo signing)** | Publishes Windows applications and lets Objo Studio perform Azure Trusted Signing during publishing. |
+| [**ObjoPublisher for macOS**](https://github.com/madamov/ObjoBuilder/actions/workflows/objopublisher_publish_mac.yml) | Publishes macOS applications (Apple Silicon and/or Intel), optionally signs and notarizes them, and uploads DMG artifacts. |
+| [**ObjoPublisher for Linux**](https://github.com/madamov/ObjoBuilder/actions/workflows/objopublisher_publish_linux.yml) | Publishes Linux applications for one or more targets and uploads generated archives. |
+| [**ObjoPublisher for Windows**](https://github.com/madamov/ObjoBuilder/actions/workflows/objopublisher_publish_windows.yml) | Publishes Windows applications and signs generated MSIX packages using the official Azure Trusted Signing GitHub Action. |
+| [**ObjoPublisher for Windows (Objo signing)**](https://github.com/madamov/ObjoBuilder/actions/workflows/objopublisher_publish_windows_objosign.yml) | Publishes Windows applications and lets Objo Studio perform Azure Trusted Signing during publishing. |
 
 Three additional example workflows demonstrate the new built-in SFTP support in ObjoPublisher:
 
 | Workflow | Description |
 |----------|-------------|
-| `macos_publish_upload.yml` | Publishes macOS DMG files and lets the reusable ObjoPublisher workflow upload them directly to SFTP. |
-| `linux_publish_upload.yml` | Publishes Linux archives and lets the reusable ObjoPublisher workflow upload them directly to SFTP. |
-| `windows_publish_upload.yml` | Publishes and signs Windows MSIX packages and lets the reusable ObjoPublisher workflow upload them directly to SFTP. |
+| [`macos_publish_upload.yml`](https://github.com/madamov/ObjoBuilder/actions/workflows/macos_publish_upload.yml) | Publishes macOS DMG files and lets the reusable ObjoPublisher workflow upload them directly to SFTP. |
+| [`linux_publish_upload.yml`](https://github.com/madamov/ObjoBuilder/actions/workflows/linux_publish_upload.yml) | Publishes Linux archives and lets the reusable ObjoPublisher workflow upload them directly to SFTP. |
+| [`windows_azure_publish_upload.yml`](https://github.com/madamov/ObjoBuilder/actions/workflows/windows_azure_publish_upload.yml) | Publishes and signs Windows MSIX packages and lets the reusable ObjoPublisher workflow upload them directly to SFTP. |
 
 The original workflows remain available to demonstrate the alternative approach where the calling workflow downloads the GitHub Actions artifacts and performs the SFTP upload itself.
 
