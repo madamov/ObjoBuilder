@@ -1,0 +1,45 @@
+name: Publish all platforms from Linux
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish-all:
+    uses: madamov/ObjoPublisher/.github/workflows/linux_publish_all.yml@v1.0.14
+
+    with:
+      solution-file: MyGreatApp.objosln
+      project-file: Projects/MyGreatApp/project.json
+      application-name: MyGreatApp
+      output-directory: Publish
+      artifact-name-linux: mygreatapp-linux-publish
+      artifact-name-mac: mygreatapp-macos-publish
+      artifact-name-windows: mygreatapp-windows-publish
+      apple-notary-profile: mygreatapp-notarization
+      sftp-url: ${{ vars.SFTP_SERVER_URL }}
+      upload-macos-to-sftp: true
+      upload-windows-to-sftp: true
+      fail-on-sftp-error: true
+
+    secrets:
+      objo-license: ${{ secrets.OBJO_LICENSE }}
+
+      apple-certificate: ${{ secrets.APPLE_CERTIFICATE }}
+      apple-certificate-name: ${{ secrets.APPLE_CERTIFICATE_NAME }}
+      apple-certificate-password: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      apple-team-id: ${{ secrets.APPLE_TEAM_ID }}
+      apple-id: ${{ secrets.APPLE_ID }}
+      apple-app-specific-password: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+
+      azure-tenant-id: ${{ secrets.AZURE_TENANTID }}
+      azure-client-id: ${{ secrets.AZURE_CLIENTID }}
+      azure-client-secret: ${{ secrets.AZURE_CLIENTSECRET }}
+      azure-endpoint: ${{ secrets.AZURE_ENDPOINT }}
+      azure-account-name: ${{ secrets.AZURE_ACCOUNTNAME }}
+      azure-certificate-profile-name: ${{ secrets.AZURE_CERTIFICATEPROFILENAME }}
+      azure-package-publisher: ${{ secrets.AZURE_PACKAGEPUBLISHER }}
+      azure-timestamp-url: ${{ secrets.AZURE_TIMESTAMPURL }}
+
+      sftp-username: ${{ secrets.BINARIES_USER }}
+      sftp-password: ${{ secrets.BINARIES_PASSWORD }}
+      sftp-host-fingerprint: ${{ secrets.SFTP_HOST_FINGERPRINT }}
