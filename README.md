@@ -37,6 +37,22 @@ Three additional example workflows demonstrate the new built-in SFTP support in 
 
 The original workflows remain available to demonstrate the alternative approach where the calling workflow downloads the GitHub Actions artifacts and performs the SFTP upload itself.
 
+## Publish all platforms from Linux
+
+[`linux_publish_all.yml`](.github/workflows/linux_publish_all.yml) builds MyGreatApp for Linux, macOS, and Windows from a Linux runner. The release jobs sign and notarize the macOS disk images and sign the Windows packages with Azure Trusted Signing. Each platform builds for x64 and ARM64.
+
+1. Open [Publish all platforms from Linux](https://github.com/madamov/ObjoBuilder/actions/workflows/linux_publish_all.yml) in GitHub Actions.
+2. Click **Run workflow**, select `main`, and click **Run workflow** again.
+3. Open the run and check that **Sign and package macOS**, **Sign and package Windows**, and **Upload release archives to SFTP** succeeded. The finished packages are also available under **Artifacts** on the run page.
+
+The workflow uses the repository variable `SFTP_SERVER_URL` as the base URL and the existing [repository secrets](#repository-secrets) for the Objo license, signing, and SFTP access. It uploads the finished files into these directories under the configured base path:
+
+| Platform | SFTP directory | x64 filename | ARM64 filename |
+|----------|----------------|--------------|----------------|
+| Linux | `linux/` | `MyGreatApp-linux-x64.tar.gz` | `MyGreatApp-linux-arm64.tar.gz` |
+| macOS | `macos/` | `MyGreatApp-osx-x64.dmg` | `MyGreatApp-osx-arm64.dmg` |
+| Windows | `windows/` | `MyGreatApp-win-x64.zip` | `MyGreatApp-win-arm64.zip` |
+
 ## Example workflow
 
 This repository also contains a sample workflow named **`check_syntax.yml`**. It demonstrates how to restore a cached Objo Studio installation, activate an Objo Studio license, and run the `objo check` command to verify the syntax of an Objo solution.
