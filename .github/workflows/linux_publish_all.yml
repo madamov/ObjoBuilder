@@ -5,7 +5,7 @@ on:
 
 jobs:
   publish-all:
-    uses: madamov/ObjoPublisher/.github/workflows/linux_publish_all.yml@37ee2f475641f19b87598c0d1088df20ed478e6c
+    uses: madamov/ObjoPublisher/.github/workflows/linux_publish_all.yml@d15e996e083e39b55b9191d28557fffe274b75ed
 
     with:
       solution-file: MyGreatApp.objosln
